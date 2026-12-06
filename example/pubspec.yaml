@@ -1,5 +1,5 @@
 name: DoseTrack_example
-description: "Cast Card — a private offline tackle log."
+description: "Hive Card — a private offline hive log."
 publish_to: 'none'
 version: 1.0.0+1
 environment:

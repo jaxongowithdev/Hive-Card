@@ -25,13 +25,13 @@ class BooksView extends ConsumerWidget {
           padding: EdgeInsets.fromLTRB(22, top + 18, 8, 0),
           child: Row(
             children: [
-              Expanded(child: Text('Boxes', style: type.display(34))),
+              Expanded(child: Text('Supers', style: type.display(34))),
               PopupMenuButton<BookKind?>(
                 icon: Icon(Icons.more_horiz, color: type.ink),
                 color: type.paper,
                 onSelected: (kind) => ref.read(bookFilterProvider.notifier).state = kind,
                 itemBuilder: (context) => [
-                  _filterItem(context, null, 'All boxes', filter),
+                  _filterItem(context, null, 'All supers', filter),
                   for (final kind in BookKind.values)
                     _filterItem(context, kind, kind.label, filter),
                 ],
@@ -43,11 +43,11 @@ class BooksView extends ConsumerWidget {
           child: books.isEmpty
               ? EmptyStand(
                   title: data == null || data.books.isEmpty
-                      ? 'No boxes yet'
-                      : 'Nothing in this box',
+                      ? 'No supers yet'
+                      : 'Nothing in this super',
                   message: data == null || data.books.isEmpty
-                      ? 'Start a spoon box, a fly box, or a jig box.'
-                      : 'The other boxes may still be holding lures.',
+                      ? 'Start a deep super, a medium super, or a shallow super.'
+                      : 'The other supers may still be holding frames.',
                 )
               : ListView(
                   padding: const EdgeInsets.fromLTRB(22, 12, 22, 24),
@@ -95,7 +95,7 @@ class _StagedBook extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final type = HallType.of(context);
-    final pieces = count == 1 ? '1 lure in the box' : '$count lures in the box';
+    final pieces = count == 1 ? '1 frame in the super' : '$count frames in the super';
     return InkWell(
       onTap: onTap,
       child: Padding(

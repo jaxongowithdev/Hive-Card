@@ -12,25 +12,25 @@ void main() {
     await tester.pumpWidget(const ProviderScope(child: UserScreen()));
     await tester.pumpAndSettle();
 
-    expect(find.text('Cast Card'), findsOneWidget);
-    expect(find.text('Open the box'), findsOneWidget);
+    expect(find.text('Hive Card'), findsOneWidget);
+    expect(find.text('Open the hive'), findsOneWidget);
     expect(find.text('SKIP'), findsOneWidget);
 
-    await tester.tap(find.text('Open the box'));
+    await tester.tap(find.text('Open the hive'));
     await tester.pumpAndSettle();
 
-    expect(find.text('this week’s water'), findsOneWidget);
-    expect(find.text('THE BOXES'), findsOneWidget);
-    expect(find.text('No lures in the box yet.'), findsOneWidget);
-    expect(find.text('tie a lure >'), findsOneWidget);
-    expect(find.text('ON THE LINE'), findsOneWidget);
+    expect(find.text('this week’s check'), findsOneWidget);
+    expect(find.text('THE SUPERS'), findsOneWidget);
+    expect(find.text('No frames in the super yet.'), findsOneWidget);
+    expect(find.text('hang a frame >'), findsOneWidget);
+    expect(find.text('IN THE COMB'), findsOneWidget);
     expect(find.textContaining('Saturday'), findsOneWidget);
 
-    await tester.tap(find.text('BOX'));
+    await tester.tap(find.text('SUPER'));
     await tester.pumpAndSettle();
-    expect(find.text('No boxes yet'), findsOneWidget);
+    expect(find.text('No supers yet'), findsOneWidget);
     expect(
-      find.text('Start a spoon box, a fly box, or a jig box.'),
+      find.text('Start a deep super, a medium super, or a shallow super.'),
       findsOneWidget,
     );
 
@@ -38,22 +38,22 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Nothing starred'), findsOneWidget);
 
-    await tester.tap(find.text('TRIP'));
+    await tester.tap(find.text('FLOW'));
     await tester.pumpAndSettle();
-    expect(find.text('The queue is clear'), findsOneWidget);
+    expect(find.text('The flow is clear'), findsOneWidget);
 
-    await tester.tap(find.text('DOCK'));
+    await tester.tap(find.text('GATE'));
     await tester.pumpAndSettle();
-    expect(find.text('Day water'), findsOneWidget);
-    expect(find.text('Night dock'), findsOneWidget);
+    expect(find.text('Day wax'), findsOneWidget);
+    expect(find.text('Night hive'), findsOneWidget);
     expect(find.text('Match the phone'), findsOneWidget);
-    expect(find.text('Export box'), findsOneWidget);
-    expect(find.text('Restore box'), findsOneWidget);
+    expect(find.text('Export hive'), findsOneWidget);
+    expect(find.text('Restore hive'), findsOneWidget);
     await tester.scrollUntilVisible(
-      find.text('Version 1.0.0  ·  Offline tackle log'),
+      find.text('Version 1.0.0  ·  Offline hive log'),
       120,
     );
-    expect(find.text('Version 1.0.0  ·  Offline tackle log'), findsOneWidget);
+    expect(find.text('Version 1.0.0  ·  Offline hive log'), findsOneWidget);
     expect(find.text('No account. No tracking. Local only.'), findsOneWidget);
   });
 
@@ -68,21 +68,21 @@ void main() {
     await tester.tap(find.text('SKIP'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('+ new box'));
+    await tester.tap(find.text('+ new super'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).first, 'Cedar');
-    await tester.tap(find.text('save this box >'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Cedar'), findsWidgets);
-
-    await tester.tap(find.text('tie a lure >'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).first, 'Silver spoon');
-    await tester.tap(find.text('save this lure >'));
+    await tester.enterText(find.byType(TextField).first, 'Willow');
+    await tester.tap(find.text('save this super >'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Silver spoon'), findsOneWidget);
-    expect(find.text('No lures in the box yet.'), findsNothing);
+    expect(find.text('Willow'), findsWidgets);
+
+    await tester.tap(find.text('hang a frame >'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, 'Brood frame');
+    await tester.tap(find.text('save this frame >'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Brood frame'), findsOneWidget);
+    expect(find.text('No frames in the super yet.'), findsNothing);
   });
 }

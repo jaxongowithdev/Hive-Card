@@ -26,7 +26,7 @@ class HallView extends ConsumerWidget {
       children: [
         Row(
           children: [
-            Expanded(child: Text('Cast Card', style: type.display(34))),
+            Expanded(child: Text('Hive Card', style: type.display(34))),
             IconButton(
               visualDensity: VisualDensity.compact,
               onPressed: () => ref.read(hallTabProvider.notifier).state = 2,
@@ -45,13 +45,13 @@ class HallView extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: 16),
-        Text('this week’s water', style: type.italic(28)),
+        Text('this week’s check', style: type.italic(28)),
         const SizedBox(height: 8),
         if (programme.isEmpty)
           Text(
             data.books.isEmpty
-                ? 'The box is clear. Add a tray before the next trip.'
-                : 'Nothing is queued this trip.',
+                ? 'The super is clear. Add a body before the next check.'
+                : 'Nothing is queued this check.',
             style: type.body(16),
           )
         else
@@ -61,12 +61,12 @@ class HallView extends ConsumerWidget {
               caption: pieceCaption(piece, data.bookById(piece.bookId)),
               onTap: () => _openPiece(context, piece),
             ),
-        const SectionLabel('THE BOXES'),
+        const SectionLabel('THE SUPERS'),
         if (data.books.isEmpty) ...[
-          Text('No lures in the box yet.', style: type.body(16)),
+          Text('No frames in the super yet.', style: type.body(16)),
           const SizedBox(height: 4),
           Text(
-            'Spoon. Fly. Jig.',
+            'Deep. Medium. Shallow.',
             style: type.body(16),
           ),
         ] else
@@ -76,12 +76,12 @@ class HallView extends ConsumerWidget {
               count: data.piecesIn(book.id).length,
               onTap: () => _openBook(context, book.id),
             ),
-        ScriptLink('+ new box', onTap: () => _newBook(context)),
-        CenterAction('tie a lure >', onTap: () => _filePiece(context)),
-        const SectionLabel('ON THE LINE'),
+        ScriptLink('+ new super', onTap: () => _newBook(context)),
+        CenterAction('hang a frame >', onTap: () => _filePiece(context)),
+        const SectionLabel('IN THE COMB'),
         if (tempo.isEmpty)
           Text(
-            'Mark a lure Dull when the point is gone — retie it before Saturday.',
+            'Mark a frame Open when the cells are uncapped — cap them before Saturday.',
             style: type.italic(18),
           )
         else
@@ -135,7 +135,7 @@ class _BookLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final type = HallType.of(context);
-    final pieces = count == 1 ? '1 lure' : '$count lures';
+    final pieces = count == 1 ? '1 frame' : '$count frames';
     return InkWell(
       onTap: onTap,
       child: Padding(
